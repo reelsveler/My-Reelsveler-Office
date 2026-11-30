@@ -16,6 +16,7 @@
   <title>릴스블러 비서실</title>
   <style>
     :root {
+      color-scheme: light;
       --bg: #f6f7f9;
       --card: #ffffff;
       --ink: #111113;
@@ -224,6 +225,7 @@
     .search input {
       flex: 1 1 auto; min-width: 0;
       border: 0; outline: 0; background: transparent;
+      -webkit-appearance: none; appearance: none;
       font: inherit; font-size: 13.5px; color: var(--ink);
       letter-spacing: -0.02em;
       padding: 0;
@@ -231,7 +233,7 @@
     .search input::placeholder { color: #b6b7be; }
 
     /* ── sections ── */
-    .sec { margin-top: 22px; }
+    .sec { margin-top: 22px; scroll-margin-top: 74px; }
     .sec-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 0 3px 9px;
@@ -286,7 +288,7 @@
     .item-main { min-width: 0; cursor: pointer; }
     .item-title {
       display: flex; align-items: flex-start; gap: 5px;
-      font-size: 14px; font-weight: 680; line-height: 1.45;
+      font-size: 14.2px; font-weight: 700; line-height: 1.45;
       letter-spacing: -0.03em; color: var(--ink);
       word-break: keep-all;
     }
@@ -412,9 +414,9 @@
       "use strict";
 
       var SECTIONS = [
-        { key: "threads", emoji: "🧵", title: "스레드 · 강의", pill: "진행" },
-        { key: "routines", emoji: "⏰", title: "정기 루틴 · 알림", pill: "남은 알림" },
-        { key: "pending", emoji: "📌", title: "확인 대기 · 공고", pill: "확인 대기" }
+        { key: "threads", emoji: "🧵", title: "스레드 · 강의", tab: "스레드·강의", pill: "진행" },
+        { key: "routines", emoji: "⏰", title: "정기 루틴 · 알림", tab: "일정·알림", pill: "남은 알림" },
+        { key: "pending", emoji: "📌", title: "확인 대기 · 공고", tab: "확인·공고", pill: "확인 대기" }
       ];
       var TONE_CLASS = { blue: "blue", green: "green", orange: "orange", purple: "purple", gray: "gray" };
       var STORE_KEY = "reelsveler-office-checks-v1";
@@ -495,7 +497,7 @@
           summaryNum("routinesCount", itemsOf("routines").length) +
           summaryNum("pendingCount", itemsOf("pending").length);
         var tabs = [{ key: "all", label: "전체", count: total }].concat(SECTIONS.map(function (sec) {
-          return { key: sec.key, label: sec.title, count: summaryNum(sec.key + "Count", itemsOf(sec.key).length) };
+          return { key: sec.key, label: sec.tab, count: summaryNum(sec.key + "Count", itemsOf(sec.key).length) };
         }));
         var box = $("#filters");
         box.innerHTML = tabs.map(function (tab) {
