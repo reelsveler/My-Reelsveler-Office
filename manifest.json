@@ -1,11 +1,27 @@
 {
-  "name": "릴스블러 AI 비서실",
+  "name": "릴스블러 비서실",
   "short_name": "비서실",
+  "description": "스레드·강의, 정기 루틴, 확인 대기 공고를 한 장에 모은 릴스블러의 현황판",
+  "lang": "ko",
   "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#f6f7f9",
-  "theme_color": "#111827",
+  "orientation": "portrait",
+  "background_color": "#F6F7F9",
+  "theme_color": "#F6F7F9",
   "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
