@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="릴스블러 비서실" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" />
+  <title>릴스블러 AI 비서실</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #10b981;
+      --urgent-bg: #fef2f2;
+      --urgent-fg: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-fg: #d97706;
+      --info-bg: #f3f4f6;
+      --info-fg: #4b5563;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; padding-top: 16px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 12px; background: #111827; color: #34d399;
+      display: grid; place-items: center; font-weight: 800; font-size: 20px;
+    }
+    h1 { font-size: 18px; margin: 0; letter-spacing: -0.02em; }
+    .updated { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 10px; text-align: center;
+    }
+    .stat .val { font-size: 16px; font-weight: 700; }
+    .stat .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    section { margin-bottom: 20px; }
+    h2 {
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      margin: 0 0 8px 4px; letter-spacing: -0.01em;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden;
+    }
+    .row {
+      padding: 13px 14px; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 4px;
+      text-decoration: none; color: inherit;
+    }
+    .row:last-child { border-bottom: none; }
+    .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-title { font-size: 14px; font-weight: 600; }
+    .row-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .badge {
+      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .urgent { background: var(--urgent-bg); color: var(--urgent-fg); }
+    .warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .info { background: var(--info-bg); color: var(--info-fg); }
+    .link-hint { font-size: 11px; color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ㄹ</div>
+        <div>
+          <h1>릴스블러 AI 비서실</h1>
+          <div class="updated" id="updatedAt">불러오는 중...</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats" id="stats"></div>
+
+    <section>
+      <h2>지금 확인 · 결정 필요</h2>
+      <div class="card" id="actionNeeded"></div>
+    </section>
+
+    <section>
+      <h2>오늘의 자동 루틴</h2>
+      <div class="card" id="routines"></div>
+    </section>
+
+    <section>
+      <h2>울산 남구 강사 공고</h2>
+      <div class="card" id="namguJobs"></div>
+    </section>
+  </div>
+
+  <script>
+    async function load() {
+      const res = await fetch('./data.json?t=' + Date.now());
+      const d = await res.json();
+      document.getElementById('updatedAt').textContent = d.updatedAt + ' 기준';
+
+      document.getElementById('stats').innerHTML = `
+        <div class="stat"><div class="val">${d.summary.pendingReplies}건</div><div class="lbl">스레드 미답</div></div>
+        <div class="stat"><div class="val">${d.summary.naverPayBalance}</div><div class="lbl">네이버페이 (${d.summary.naverPayToday})</div></div>
+        <div class="stat"><div class="val">${d.summary.threadsFollowers}</div><div class="lbl">스레드 팔로워</div></div>
+      `;
+
+      document.getElementById('actionNeeded').innerHTML = d.actionNeeded.map(item => {
+        const tag = item.url ? 'a' : 'div';
+        const href = item.url ? `href="${item.url}" target="_blank" rel="noopener"` : '';
+        return `<${tag} class="row" ${href}>
+          <div class="row-top">
+            <span class="row-title">${item.title}</span>
+            <span class="badge ${item.tone}">${item.badge}</span>
+          </div>
+          <div class="row-desc">${item.desc}</div>
+        </${tag}>`;
+      }).join('');
+
+      document.getElementById('routines').innerHTML = d.routines.map(r => `
+        <div class="row">
+          <div class="row-top"><span class="row-title">${r.icon} ${r.name}</span></div>
+          <div class="row-desc">${r.status}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('namguJobs').innerHTML = d.namguJobs.map(j => `
+        <a class="row" href="${j.url}" target="_blank" rel="noopener">
+          <div class="row-top">
+            <span class="row-title">${j.title}</span>
+            <span class="link-hint">공고 ↗</span>
+          </div>
+          <div class="row-desc">${j.meta}</div>
+        </a>
+      `).join('');
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "릴스블러 AI 비서실",
+  "short_name": "비서실",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

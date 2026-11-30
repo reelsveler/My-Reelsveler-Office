@@ -1,0 +1,72 @@
+{
+  "updatedAt": "2026-11-30 16:45",
+  "summary": {
+    "pendingReplies": 3,
+    "naverPayBalance": "2,063원",
+    "naverPayToday": "+59원",
+    "threadsFollowers": "7,171명"
+  },
+  "actionNeeded": [
+    {
+      "badge": "스레드 댓글",
+      "tone": "urgent",
+      "title": "rabbit.6223034 (해피)",
+      "desc": "“초보는 없나용?!” · 중급반 모집 글 댓글 (15:58)",
+      "url": "https://www.threads.com/@rabbit.6223034/post/DgW0QGJo-Xg"
+    },
+    {
+      "badge": "스레드 DM 요청",
+      "tone": "urgent",
+      "title": "ong_ong_0112 (ong)",
+      "desc": "“안녕하세요 기초반은 날짜가 언제인가요” · 요청함 대기 (14:30)",
+      "url": "https://www.threads.com/messages/t/1239818331714856/"
+    },
+    {
+      "badge": "스레드 DM",
+      "tone": "warn",
+      "title": "jaejae_com (정재이)",
+      "desc": "“안녕하세요. 혹시 저녁반은 몇시가 좋으세요?” · 약 48시간 미답",
+      "url": "https://www.threads.com/messages/t/3026035867788516"
+    },
+    {
+      "badge": "대기 중",
+      "tone": "info",
+      "title": "남구 일자리매칭데이 · 네블라이저 · 서울온",
+      "desc": "탑승권 사진 필수 확인 / 클라우드리뷰 네이버 동의 / 서울온 문자 재인증"
+    }
+  ],
+  "routines": [
+    { "icon": "🍀", "name": "네이버페이 매일 적립", "status": "오늘 +59원 (17건) · 잔액 2,063원" },
+    { "icon": "🎁", "name": "무료 체험단 탐색", "status": "오늘 신규 5건 (클라우드리뷰 4 · 아싸뷰 1)" },
+    { "icon": "📝", "name": "설문 · 퀴즈 대리 응모", "status": "김해시 일회용품 OX 퀴즈 제출 완료" },
+    { "icon": "🧵", "name": "스레드 2시간 모니터링", "status": "정상 가동 중 (다음 점검 18:00)" },
+    { "icon": "✍️", "name": "클로드 코드 스터디 블로그", "status": "매주 금 12:15 연재 예약 (12/4 시작)" }
+  ],
+  "namguJobs": [
+    {
+      "title": "[옥동] 청소년차오름센터",
+      "meta": "펜드로잉+어반스케치 · ~12/14(월) 18:00 · 이메일 가능",
+      "url": "https://www.ulsannamgu.go.kr/1388/cop/bbs/selectBoardArticle.do?bbsId=ChaNotice&nttId=540229"
+    },
+    {
+      "title": "[신정2동] 주민자치센터",
+      "meta": "문인화·캘리·수묵화 · 시급 4만 원 · 12/1~12/7 방문",
+      "url": "https://www.ulsannamgu.go.kr/cop/bbs/selectBoardArticle.do?bbsId=sinjung2dongNotice&nttId=540215"
+    },
+    {
+      "title": "[달동] 울산광역시노인복지관",
+      "meta": "평생교육·취미여가 34강좌 · ~12/4(금) 17:00 · 이메일 가능",
+      "url": "https://www.ulsansenior.org/bbs/board.php?bo_table=notice&wr_id=1253"
+    },
+    {
+      "title": "[야음동] 도산노인복지관",
+      "meta": "29개 반 · 접수기간 전화 확인 필요 (052-265-5221)",
+      "url": "https://dosansenior.or.kr/board_voge08/337"
+    },
+    {
+      "title": "[무거동] 문수실버복지관",
+      "meta": "평생교육 강사 · 세부조건 전화 확인 필요 (052-247-3740~1)",
+      "url": "https://www.betogether.or.kr/news/99104"
+    }
+  ]
+}
