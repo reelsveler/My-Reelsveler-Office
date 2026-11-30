@@ -23,14 +23,18 @@
       --ink-2: #3f3f46;
       --muted: #8a8b93;
       --line: #f1f2f4;
-      --green: #22c55e;
-      --green-deep: #16a34a;
+      --accent: #d97757;
+      --accent-deep: #c46142;
+      --accent-soft: #fff4ee;
+      /* 완료·입금 확인 같은 의미상 초록 배지는 .badge.green에 그대로 둡니다 */
       --shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 8px 24px rgba(17, 17, 19, 0.06);
       --radius: 20px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { -webkit-text-size-adjust: 100%; }
+    ::selection { background: rgba(217, 119, 87, 0.22); color: inherit; }
+    :focus-visible { outline: 2.5px solid rgba(217, 119, 87, 0.7); outline-offset: 2px; }
     body {
       margin: 0;
       background: var(--bg);
@@ -65,11 +69,11 @@
       width: 38px; height: 38px; flex: 0 0 auto;
       border-radius: 12px;
       display: grid; place-items: center;
-      background: linear-gradient(145deg, #4ade80 0%, #22c55e 55%, #16a34a 100%);
+      background: linear-gradient(145deg, #e58868 0%, #d97757 55%, #c46142 100%);
       color: #fff;
       font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
       line-height: 1; padding-bottom: 2px;
-      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 5px 14px rgba(196, 97, 66, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .brand h1 { margin: 0; font-size: 16.5px; font-weight: 750; letter-spacing: -0.035em; color: var(--ink); }
     .date-pill {
@@ -92,8 +96,8 @@
       border: 1px solid rgba(255, 255, 255, 0.9);
       background:
         radial-gradient(120% 72% at 0% 0%, #fff6e3 0%, rgba(255, 246, 227, 0) 58%),
-        radial-gradient(105% 62% at 100% 2%, #e9fbf1 0%, rgba(233, 251, 241, 0) 56%),
-        linear-gradient(180deg, #fdfcf7 0%, #ffffff 52%, #f2fbf6 100%);
+        radial-gradient(105% 62% at 100% 2%, #ffece2 0%, rgba(255, 236, 226, 0) 56%),
+        linear-gradient(180deg, #fffdf9 0%, #ffffff 52%, #fff4ee 100%);
       box-shadow: var(--shadow-md);
     }
     .hero::after {
@@ -110,7 +114,7 @@
       background: #fff;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       font-size: 11px; font-weight: 750; letter-spacing: 0.06em;
-      color: #1d4ed8;
+      color: var(--accent-deep);
       white-space: nowrap;
     }
     .hero-title {
@@ -164,7 +168,7 @@
       font-size: 21px; line-height: 1;
     }
     .kpi-ico.blue { background: #eaf1ff; }
-    .kpi-ico.green { background: #e8faf0; }
+    .kpi-ico.green { background: #f6f1e7; }
     .kpi-ico.orange { background: #fff2e3; }
     .kpi-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
     .kpi-label { font-size: 11.5px; font-weight: 650; letter-spacing: -0.01em; color: var(--muted); }
@@ -207,8 +211,8 @@
     }
     .fpill .c { font-size: 11px; font-weight: 750; color: #a9aab2; letter-spacing: -0.01em; }
     .fpill.on {
-      background: #18181b; border-color: #18181b; color: #fff;
-      box-shadow: 0 6px 16px rgba(24, 24, 27, 0.22);
+      background: var(--accent-deep); border-color: var(--accent-deep); color: #fff;
+      box-shadow: 0 6px 16px rgba(196, 97, 66, 0.3);
     }
     .fpill.on .c { color: rgba(255, 255, 255, 0.68); }
     .search {
@@ -219,6 +223,10 @@
       background: #fff;
       border: 1px solid rgba(0, 0, 0, 0.02);
       box-shadow: var(--shadow);
+    }
+    .search:focus-within {
+      border-color: rgba(217, 119, 87, 0.45);
+      box-shadow: 0 0 0 3.5px rgba(217, 119, 87, 0.13);
     }
     .search .ico { font-size: 13px; opacity: 0.45; line-height: 1; }
     .search input {
@@ -275,7 +283,7 @@
       transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
     .chk:active { transform: scale(0.9); }
-    .chk.on { background: var(--green); border-color: var(--green); }
+    .chk.on { background: var(--accent); border-color: var(--accent); }
     .chk.on::after {
       content: "";
       position: absolute; left: 6px; top: 3.5px;
@@ -377,14 +385,14 @@
     </header>
 
     <section class="hero" aria-labelledby="heroTitle">
-      <span class="hero-badge" id="heroBadge">🟢 MONDAY · 11 / 30</span>
+      <span class="hero-badge" id="heroBadge">🟠 MONDAY · 11 / 30</span>
       <h2 class="hero-title" id="heroTitle">소은 님, 오늘도<br />제가 챙겨둘게요</h2>
       <p class="hero-sub" id="heroSub">현황을 불러오는 중이에요…</p>
       <div class="hero-chips" id="heroChips"></div>
       <div class="hero-art">
         <picture>
           <source srcset="hero-room.webp" type="image/webp" />
-          <img src="hero-room.png" width="900" height="900" alt="초록색 ㄹ 캐릭터가 책상 앞에 앉아 있는 아이소메트릭 방 일러스트" />
+          <img src="hero-room.png" width="1254" height="1254" alt="클로드 주황색 ㄹ 캐릭터가 책상 앞에 앉아 있는 아이소메트릭 방 일러스트" />
         </picture>
       </div>
     </section>
