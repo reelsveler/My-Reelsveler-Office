@@ -49,10 +49,12 @@
   .sub{margin:0; color:var(--ink-soft); font-size:15px;}
 
   /* ---------- info accordion ---------- */
-  .info{margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .info-group{margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .info{margin:0; background:transparent; border:0; border-radius:0; box-shadow:none;}
+  .info + .info{border-top:1px solid var(--line);}
   .info summary{
     list-style:none; display:flex; align-items:center; justify-content:space-between;
-    padding:15px 18px; font-size:14px; font-weight:600; color:var(--ink);
+    padding:15px 18px; font-size:14.5px; font-weight:600; color:var(--ink);
   }
   .info summary::-webkit-details-marker{display:none;}
   .info summary .plus{color:var(--orange); font-size:16px; font-weight:700; transition:transform .2s ease; line-height:1;}
@@ -222,7 +224,8 @@
     <p class="sub">원하시는 반과 일정을 선택해 주세요.</p>
   </header>
 
-  <details class="info">
+  <div class="info-group">
+    <details class="info">
     <summary><span>준비물 안내</span><span class="plus">+</span></summary>
     <div class="body">
       <p>실습 위주로 진행되니 <b>노트북(또는 태블릿)</b>과 충전기를 꼭 챙겨 주세요. 수업 중 사용할 계정 로그인이 미리 되어 있으면 훨씬 수월합니다.</p>
@@ -250,6 +253,7 @@
       <p>일정 변경이 필요하신 경우에는 최대한 빠르게 문자 또는 DM으로 알려 주세요. 자리가 남아 있는 다른 회차로 안내드릴 수 있습니다.</p>
     </div>
   </details>
+  </div>
 
   <div class="sec-title">
     <h2>신청 가능한 수업</h2>
