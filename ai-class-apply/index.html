@@ -112,7 +112,7 @@
   }
   .sheet.open{display:flex; align-items:flex-end; justify-content:center;}
   .panel{
-    position:relative; width:100%; max-width:560px; max-height:100%;
+    position:relative; width:100%; max-width:560px; max-height:100%; overscroll-behavior:contain;
     background:var(--cream); border-radius:22px 22px 0 0;
     display:flex; flex-direction:column; overflow:hidden;
     box-shadow:0 -10px 40px rgba(43,38,34,.18);
@@ -133,7 +133,7 @@
   .steps{display:flex; align-items:center; gap:6px; margin-left:auto; font-size:11.5px; font-weight:600; color:var(--ink-faint);}
   .steps i{font-style:normal; width:16px; height:16px; border-radius:50%; background:#EDE7DE; color:var(--ink-faint); display:grid; place-items:center; font-size:10px; font-weight:700;}
   .steps i.on{background:var(--orange); color:#fff;}
-  .panel-body{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:18px 20px calc(26px + var(--safe-b));}
+  .panel-body{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:18px 20px calc(26px + var(--safe-b));}
 
   /* ---------- selected summary ---------- */
   .summary{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; box-shadow:var(--shadow);}
@@ -344,27 +344,27 @@ const FORMS = {
   basic: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSc5G3VgxA_NcAPKmLp616QdkNzA9OIpO3CNbh0sF_gpQJHQJQ/formResponse',
     entries: {
-      course:  'entry.1533166772',
-      name:    'entry.1341472484',
-      contact: 'entry.1161429320',
-      who:     'entry.1118752940',
-      mode:    'entry.1221338849',
-      source:  'entry.1501992606',
-      wish:    'entry.28025017',
-      agree:   'entry.2116643120'
+      course:  'entry.1182159223',
+      name:    'entry.449227918',
+      contact: 'entry.689110638',
+      who:     'entry.1285153885',
+      mode:    'entry.1709292077',
+      source:  'entry.1896918665',
+      wish:    'entry.1540590996',
+      agree:   'entry.1443750945'
     }
   },
   intermediate: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSdWKL30CRtA0V4whjLYx1rCbBKwNFOnjlflxdvlqj8bL8Vi4w/formResponse',
     entries: {
-      course:  'entry.191412814',
-      name:    'entry.1225565935',
-      contact: 'entry.1707069281',
-      who:     'entry.682682664',
-      mode:    'entry.2014374110',
-      source:  'entry.834330094',
-      wish:    'entry.685847261',
-      agree:   'entry.831602441'
+      course:  'entry.1314177880',
+      name:    'entry.2102704323',
+      contact: 'entry.1685974006',
+      who:     'entry.1847514593',
+      mode:    'entry.1844631',
+      source:  'entry.1777504267',
+      wish:    'entry.288300166',
+      agree:   'entry.686657384'
     }
   }
 };
